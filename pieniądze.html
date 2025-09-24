@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Odmiana słowa 'pieniądz' - Sprawdź się!</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* --- General Styles & CSS Variables --- */
+
+:root {
+
+--bg-color: #f4f4f9;
+
+--container-bg: #ffffff;
+
+--text-color: #333333;
+
+--accent-color: #4a90e2; /* A more modern blue */
+
+--accent-hover: #357abd;
+
+--correct-color: #4CAF50;
+
+--incorrect-color: #F44336;
+
+--border-color: #ddd;
+
+--shadow-color: rgba(0, 0, 0, 0.1);
+
+}
+
+
+body.dark-mode {
+
+--bg-color: #121212;
+
+--container-bg: #1e1e1e;
+
+--text-color: #e0e0e0;
+
+--accent-color: #5dadec;
+
+--accent-hover: #75baff;
+
+--correct-color: #66bb6a;
+
+--incorrect-color: #ef5350;
+
+--border-color: #444;
+
+--shadow-color: rgba(0, 0, 0, 0.3);
+
+}
+
+
+* {
+
+box-sizing: border-box;
+
+margin: 0;
+
+padding: 0;
+
+}
+
+
+body {
+
+font-family: 'Poppins', sans-serif;
+
+background-color: var(--bg-color);
+
+color: var(--text-color);
+
+display: flex;
+
+justify-content: center;
+
+align-items: flex-start;
+
+min-height: 100vh;
+
+padding: 20px;
+
+transition: background-color 0.3s, color 0.3s;
+
+}
+
+
+.main-container {
+
+width: 100%;
+
+max-width: 600px;
+
+background-color: var(--container-bg);
+
+border-radius: 12px;
+
+box-shadow: 0 4px 15px var(--shadow-color);
+
+padding: 2rem;
+
+transition: background-color 0.3s;
+
+}
+
+/* --- Header --- */
+
+header {
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+margin-bottom: 2rem;
+
+border-bottom: 1px solid var(--border-color);
+
+padding-bottom: 1rem;
+
+}
+
+
+header h1 {
+
+font-size: 1.5rem;
+
+color: var(--text-color);
+
+}
+
+
+#theme-toggle {
+
+background: none;
+
+border: none;
+
+cursor: pointer;
+
+padding: 8px;
+
+border-radius: 50%;
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+}
+
+#theme-toggle:hover {
+
+background-color: rgba(0,0,0,0.1);
+
+}
+
+body.dark-mode #theme-toggle:hover {
+
+background-color: rgba(255,255,255,0.1);
+
+}
+
+
+#theme-toggle svg {
+
+width: 24px;
+
+height: 24px;
+
+stroke: var(--text-color);
+
+transition: stroke 0.3s;
+
+}
+
+
+/* --- Quiz Container --- */
+
+#question-counter {
+
+text-align: right;
+
+font-size: 0.9rem;
+
+color: #888;
+
+margin-bottom: 1rem;
+
+}
+
+
+#question-text {
+
+font-size: 1.25rem;
+
+font-weight: 600;
+
+margin-bottom: 2rem;
+
+min-height: 50px;
+
+}
+
+
+#answers-container {
+
+display: flex;
+
+flex-direction: column;
+
+gap: 1rem;
+
+margin-bottom: 2rem; /* Added margin for spacing */
+
+}
+
+
+.answer-btn {
+
+width: 100%;
+
+padding: 1rem;
+
+font-size: 1rem;
+
+border: 2px solid var(--border-color);
+
+border-radius: 8px;
+
+background-color: transparent;
+
+color: var(--text-color);
+
+cursor: pointer;
+
+transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
+
+text-align: left;
+
+}
+
+
+.answer-btn:not([disabled]):hover {
+
+background-color: var(--accent-color);
+
+border-color: var(--accent-color);
+
+color: white;
+
+transform: translateY(-2px);
+
+}
+
+.answer-btn:disabled {
+
+cursor: not-allowed;
+
+}
+
+
+.answer-btn.correct {
+
+background-color: var(--correct-color);
+
+border-color: var(--correct-color);
+
+color: white;
+
+}
+
+
+.answer-btn.incorrect {
+
+background-color: var(--incorrect-color);
+
+border-color: var(--incorrect-color);
+
+color: white;
+
+}
+
+
+#fill-in-input {
+
+width: 100%;
+
+padding: 1rem;
+
+font-size: 1rem;
+
+border: 2px solid var(--border-color);
+
+border-radius: 8px;
+
+background-color: var(--bg-color);
+
+color: var(--text-color);
+
+transition: border-color 0.2s, box-shadow 0.2s;
+
+}
+
+#fill-in-input:focus {
+
+outline: none;
+
+border-color: var(--accent-color);
+
+box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+
+}
+
+#fill-in-input.correct {
+
+border-color: var(--correct-color);
+
+}
+
+#fill-in-input.incorrect {
+
+border-color: var(--incorrect-color);
+
+}
+
+
+#restart-btn {
+
+padding: 0.8rem 1.8rem;
+
+font-size: 1rem;
+
+font-weight: 600;
+
+border: none;
+
+border-radius: 8px;
+
+background-color: var(--accent-color);
+
+color: white;
+
+cursor: pointer;
+
+transition: background-color 0.2s, transform 0.1s;
+
+}
+
+
+#restart-btn:hover {
+
+background-color: var(--accent-hover);
+
+transform: translateY(-2px);
+
+}
+
+/* --- Results Container --- */
+
+#results-container {
+
+text-align: center;
+
+}
+
+#results-container h2 {
+
+margin-bottom: 1rem;
+
+}
+
+#score-summary {
+
+font-size: 1.2rem;
+
+margin-bottom: 2rem;
+
+}
+
+#detailed-results {
+
+list-style-type: none;
+
+text-align: left;
+
+}
+
+#detailed-results li {
+
+background-color: var(--bg-color);
+
+padding: 1rem;
+
+border-radius: 8px;
+
+margin-bottom: 1rem;
+
+border-left: 5px solid var(--border-color);
+
+}
+
+#detailed-results li.correct {
+
+border-left-color: var(--correct-color);
+
+}
+
+#detailed-results li.incorrect {
+
+border-left-color: var(--incorrect-color);
+
+}
+
+#detailed-results .question-title {
+
+font-weight: 600;
+
+margin-bottom: 0.5rem;
+
+}
+
+#detailed-results .user-answer {
+
+margin-bottom: 0.25rem;
+
+}
+
+#detailed-results .user-answer.incorrect-text::after {
+
+content: ' ✖';
+
+color: var(--incorrect-color);
+
+}
+
+#detailed-results .user-answer.correct-text::after {
+
+content: ' ✔';
+
+color: var(--correct-color);
+
+}
+
+#detailed-results .correct-answer {
+
+color: #888;
+
+font-size: 0.9rem;
+
+}
+
+body.dark-mode #detailed-results .correct-answer {
+
+color: #aaa;
+
+}
+
+
+/* --- Utility Classes --- */
+
+.hidden {
+
+display: none;
+
+}
+
+/* --- Responsive Design --- */
+
+@media (max-width: 600px) {
+
+body {
+
+padding: 10px;
+
+}
+
+.main-container {
+
+padding: 1.5rem;
+
+}
+
+header h1 {
+
+font-size: 1.2rem;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<main class="main-container">
+
+<!-- Header with title and theme toggle -->
+
+<header>
+
+<h1>Odmiana słowa 'pieniądz'</h1>
+
+<button id="theme-toggle" title="Zmień motyw">
+
+<!-- SVG icon will be injected here by JavaScript -->
+
+</button>
+
+</header>
+
+
+<!-- Quiz Section -->
+
+<div id="quiz-container">
+
+<p id="question-counter"></p>
+
+<div id="question-text"></div>
+
+<div id="answers-container"></div>
+
+</div>
+
+
+<!-- Results Section -->
+
+<div id="results-container" class="hidden">
+
+<h2>Twoje wyniki</h2>
+
+<p id="score-summary"></p>
+
+<ul id="detailed-results"></ul>
+
+<button id="restart-btn">Spróbuj ponownie</button>
+
+</div>
+
+</main>
+
+
+<script>
+
+document.addEventListener('DOMContentLoaded', () => {
+
+// --- Database of Questions (Expanded to 20) ---
+
+const questions = [
+
+{ question: "Jeśli potrzebujesz ___, mogę ci pożyczyć.", answer: "pieniędzy", type: "fill-in-the-blank" },
+
+{ question: "On myśli tylko o ___.", answer: "pieniądzach", type: "multiple-choice", options: ["pieniądze", "pieniądzach", "pieniędzmi", "pieniądzowi"] },
+
+{ question: "Mówi się, że czas to ___.", answer: "pieniądz", type: "fill-in-the-blank" },
+
+{ question: "Wiele par często kłóci się o ___.", answer: "pieniądze", type: "multiple-choice", options: ["pieniądz", "pieniędzy", "pieniądze", "pieniądzom"] },
+
+{ question: "Wczoraj firma przelała ___ na moje konto.", answer: "pieniądze", type: "fill-in-the-blank" },
+
+{ question: "Bez ___ trudno jest zaspokoić podstawowe potrzeby życiowe.", answer: "pieniędzy", type: "multiple-choice", options: ["pieniędzy", "pieniądzom", "pieniądzach", "pieniądze"] },
+
+{ question: "Prawidłowe zarządzanie ___ jest kluczowe, aby żyć na wysokim poziomie.", answer: "pieniędzmi", type: "fill-in-the-blank" },
+
+{ question: "Jankowi chodziło w życiu jedynie o ___.", answer: "pieniądze", type: "fill-in-the-blank" },
+
+{ question: "Lena nie przepada za rozmowami o ___.", answer: "pieniądzach", type: "multiple-choice", options: ["pieniądz", "pieniądzem", "pieniądzach", "pieniądzu"]},
+
+{ question: "Adam jest tak bogaty, że nie wie co robić z ___.", answer: "pieniędzmi", type: "multiple-choice", options: ["pieniądzach", "pieniędzy", "pieniędzmi", "pieniądzem"] },
+
+{ question: "W dzisiejszym społeczeństwie ___ odgrywają kluczową rolę.", answer: "pieniądze", type: "fill-in-the-blank" },
+
+{ question: "Nie chcę całe życie gnać za ___.", answer: "pieniędzmi", type: "multiple-choice", options: ["pieniądze", "pieniędzmi", "pieniądzom", "pieniądzach"] },
+
+{ question: "Pozwalamy pracować naszym ___.", answer: "pieniądzom", type: "multiple-choice", options: ["pieniądze", "pieniędzmi", "pieniądzom", "pieniądzach"] },
+
+{ question: "Kiedy wskaźnik inflacji rośnie, ___ traci na wartości.", answer: "pieniądz", type: "fill-in-the-blank" },
+
+{ question: "Współczesne gospodarki posługują się ___ fiducjarnym.", answer: "pieniądzem", type: "multiple-choice", options: ["pieniądz", "pieniądzem", "pieniądzu", "pieniądza"] },
+
+{ question: "Wyrażenie wartości towarów w ___ wiąże się z siłą nabywczą.", answer: "pieniądzu", type: "multiple-choice", options: ["pieniądz", "pieniądzem", "pieniądzu", "pieniądza"] },
+
+{ question: "Inwestowanie ___ może prowadzić do potrojenia zysków.", answer: "pieniędzy", type: "fill-in-the-blank" },
+
+{ question: "Oszczędzanie ___ może zapewnić stabilność finansową w przyszłości.", answer: "pieniędzy", type: "fill-in-the-blank" },
+
+{ question: "Niestety, ___ często są przyczyną sporów między ludźmi.", answer: "pieniądze", type: "multiple-choice", options: ["pieniądz", "pieniądze", "pieniędzmi", "pieniędzy"] },
+
+{ question: "Wiem, że nie można być szczęśliwym tylko dzięki ___.", answer: "pieniądzom", type: "multiple-choice", options: ["pieniądze", "pieniędzmi", "pieniądzom", "pieniądzach"] }
+
+];
+
+
+// --- DOM Element References ---
+
+const themeToggle = document.getElementById('theme-toggle');
+
+const quizContainer = document.getElementById('quiz-container');
+
+const resultsContainer = document.getElementById('results-container');
+
+const questionCounterEl = document.getElementById('question-counter');
+
+const questionTextEl = document.getElementById('question-text');
+
+const answersContainer = document.getElementById('answers-container');
+
+const restartBtn = document.getElementById('restart-btn');
+
+const scoreSummaryEl = document.getElementById('score-summary');
+
+const detailedResultsEl = document.getElementById('detailed-results');
+
+
+// --- State Variables ---
+
+let currentQuestionIndex = 0;
+
+let score = 0;
+
+let userAnswers = [];
+
+let shuffledQuestions = [];
+
+// Icons for theme toggle - as inline SVG
+
+const sunIconSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+
+const moonIconSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+
+// --- Theme Switcher Logic ---
+
+function setInitialTheme() {
+
+const isDarkMode = localStorage.getItem('darkMode') === 'true';
+
+document.body.classList.toggle('dark-mode', isDarkMode);
+
+themeToggle.innerHTML = isDarkMode ? sunIconSVG : moonIconSVG;
+
+}
+
+
+themeToggle.addEventListener('click', () => {
+
+document.body.classList.toggle('dark-mode');
+
+const isDarkMode = document.body.classList.contains('dark-mode');
+
+localStorage.setItem('darkMode', isDarkMode);
+
+themeToggle.innerHTML = isDarkMode ? sunIconSVG : moonIconSVG;
+
+});
+
+
+// --- Game Logic ---
+
+
+function startGame() {
+
+currentQuestionIndex = 0;
+
+score = 0;
+
+userAnswers = [];
+
+shuffledQuestions = [...questions].sort(() => Math.random() - 0.5);
+
+resultsContainer.classList.add('hidden');
+
+quizContainer.classList.remove('hidden');
+
+showQuestion();
+
+}
+
+
+function showQuestion() {
+
+answersContainer.innerHTML = '';
+
+const currentQuestion = shuffledQuestions[currentQuestionIndex];
+
+questionCounterEl.textContent = `Pytanie ${currentQuestionIndex + 1} / ${shuffledQuestions.length}`;
+
+questionTextEl.textContent = currentQuestion.question;
+
+if (currentQuestion.type === 'multiple-choice') {
+
+const shuffledOptions = [...currentQuestion.options].sort(() => Math.random() - 0.5);
+
+shuffledOptions.forEach(option => {
+
+const button = document.createElement('button');
+
+button.textContent = option;
+
+button.classList.add('answer-btn');
+
+button.addEventListener('click', () => checkAnswer(button));
+
+answersContainer.appendChild(button);
+
+});
+
+} else { // fill-in-the-blank
+
+const input = document.createElement('input');
+
+input.type = 'text';
+
+input.id = 'fill-in-input';
+
+input.placeholder = 'Wpisz odpowiedź i wciśnij Enter...';
+
+input.addEventListener('keydown', (event) => {
+
+if (event.key === 'Enter') {
+
+checkAnswer();
+
+}
+
+});
+
+answersContainer.appendChild(input);
+
+// Automatically focus the input field for better UX
+
+setTimeout(() => input.focus(), 100);
+
+}
+
+}
+
+
+function checkAnswer(selectedBtn = null) {
+
+const currentQuestion = shuffledQuestions[currentQuestionIndex];
+
+let userAnswer;
+
+let isCorrect = false;
+
+
+if (currentQuestion.type === 'multiple-choice') {
+
+if (!selectedBtn || selectedBtn.disabled) return; 
+
+userAnswer = selectedBtn.textContent;
+
+isCorrect = userAnswer.toLowerCase() === currentQuestion.answer.toLowerCase();
+
+
+Array.from(answersContainer.children).forEach(button => {
+
+button.disabled = true;
+
+if (button.textContent.toLowerCase() === currentQuestion.answer.toLowerCase()) {
+
+button.classList.add('correct');
+
+} else if (button === selectedBtn) {
+
+button.classList.add('incorrect');
+
+}
+
+});
+
+} else { // fill-in-the-blank
+
+const input = document.getElementById('fill-in-input');
+
+if (input.disabled) return;
+
+userAnswer = input.value.trim();
+
+if (userAnswer === '') return;
+
+isCorrect = userAnswer.toLowerCase() === currentQuestion.answer.toLowerCase();
+
+input.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+input.disabled = true;
+
+}
+
+
+if (isCorrect) {
+
+score++;
+
+}
+
+
+userAnswers.push({
+
+question: currentQuestion.question,
+
+userAnswer: userAnswer,
+
+correctAnswer: currentQuestion.answer,
+
+isCorrect: isCorrect,
+
+});
+
+
+setTimeout(nextQuestion, 1500);
+
+}
+
+
+function nextQuestion() {
+
+currentQuestionIndex++;
+
+if (currentQuestionIndex < shuffledQuestions.length) {
+
+showQuestion();
+
+} else {
+
+showResults();
+
+}
+
+}
+
+
+function showResults() {
+
+quizContainer.classList.add('hidden');
+
+resultsContainer.classList.remove('hidden');
+
+
+scoreSummaryEl.textContent = `Zdobyłeś ${score} na ${shuffledQuestions.length} punktów.`;
+
+detailedResultsEl.innerHTML = '';
+
+userAnswers.forEach(answer => {
+
+const li = document.createElement('li');
+
+li.classList.add(answer.isCorrect ? 'correct' : 'incorrect');
+
+const answerTextClass = answer.isCorrect ? 'correct-text' : 'incorrect-text';
+
+let resultHTML = `
+
+<p class="question-title">${answer.question.replace('___', `<strong>"${answer.correctAnswer}"</strong>`)}</p>
+
+<p class="user-answer ${answerTextClass}">Twoja odpowiedź: ${answer.userAnswer}</p>
+
+`;
+
+
+if (!answer.isCorrect) {
+
+resultHTML += `<p class="correct-answer">Poprawna odpowiedź: ${answer.correctAnswer}</p>`;
+
+}
+
+
+li.innerHTML = resultHTML;
+
+detailedResultsEl.appendChild(li);
+
+});
+
+}
+
+restartBtn.addEventListener('click', startGame);
+
+
+// --- Initial calls ---
+
+setInitialTheme();
+
+startGame();
+
+});
+
+</script>
+
+</body>
+
+</html>
+
